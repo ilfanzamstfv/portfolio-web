@@ -68,6 +68,10 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+      display: none;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

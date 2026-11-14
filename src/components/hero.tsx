@@ -68,7 +68,7 @@ function CodeWindow() {
 export function Hero() {
   const { links } = site;
   return (
-    <section className="bg-ruled border-b border-ink/15">
+    <section className="bg-white border-b border-ink/15">
       <div className="wrap grid items-center gap-14 py-12 lg:grid-cols-2 lg:py-20">
         <div className="min-w-0">
           {site.availability.open && (

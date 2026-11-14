@@ -110,7 +110,7 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="bg-white py-16 sm:py-24"
+      className="bg-white border-b border-ink/15 py-16 sm:py-24"
     >
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">

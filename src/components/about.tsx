@@ -9,7 +9,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="bg-ruled py-16 sm:py-24"
+      className="bg-white border-b border-ink/15 py-16 sm:py-24"
     >
       <div className="wrap grid items-center gap-14 lg:grid-cols-[5fr_7fr]">
         <Tilt rotate={-3} className="relative mx-auto w-full max-w-sm">

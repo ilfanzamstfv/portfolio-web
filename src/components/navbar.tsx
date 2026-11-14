@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/15 bg-background">
+    <header className="sticky top-0 z-40 border-b border-ink/15 bg-white">
       <div className="wrap flex h-14 items-center justify-between">
         <a href="#top" className="flex items-center gap-2 font-bold">
           <Image
