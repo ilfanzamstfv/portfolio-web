@@ -54,25 +54,33 @@ export const site = {
   skills: {
     title: "The toolkit I reach for.",
     groups: [
+      // `main` = daily drivers, drawn as filled chips; the rest are outlined.
       {
         name: "Core",
-        tint: "blue" as Tint,
+        blurb:
+          "Semantic markup, modern CSS and typed JavaScript under every interface.",
         items: ["HTML", "CSS", "JavaScript", "TypeScript"],
+        main: ["HTML", "CSS", "JavaScript", "TypeScript"],
       },
       {
         name: "Frameworks",
-        tint: "yellow" as Tint,
+        blurb:
+          "Component-driven apps in React and Next.js, with Vue and Node.js when a project calls for them.",
         items: ["React", "Next.js", "Vue", "Node.js"],
+        main: ["React", "Next.js"],
       },
       {
         name: "UI & Styling",
-        tint: "green" as Tint,
+        blurb: "From a Figma file to responsive, animated UI.",
         items: ["Tailwind", "Canva", "Figma", "Framer Motion", "Motion Dev"],
+        main: ["Tailwind", "Figma"],
       },
       {
         name: "Quality & Tools",
-        tint: "pink" as Tint,
+        blurb:
+          "Version control, AI pair programming and notes that keep work moving.",
         items: ["Git", "Claude", "Codex", "Notion"],
+        main: ["Git"],
       },
     ],
     learning: "Currently learning: Express JS, Golang, and Flask.",

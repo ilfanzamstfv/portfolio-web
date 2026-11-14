@@ -134,7 +134,7 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="py-16 sm:py-24"
+      className="bg-ruled py-16 sm:py-24"
     >
       <div className="wrap">
         <SectionHeading n={3} label="projects" id="projects-title">

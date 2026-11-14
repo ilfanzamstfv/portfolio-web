@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
+import { Cursor } from "@/components/cursor";
 import { Loader } from "@/components/loader";
 import { MotionProvider } from "@/components/motion";
 import { site } from "@/content/site";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
         <MotionProvider>
           <Loader />
+          <Cursor />
           {children}
         </MotionProvider>
       </body>

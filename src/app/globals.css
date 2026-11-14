@@ -26,6 +26,12 @@
   --radius-lg: 10px;
   --shadow-yellow: 6px 6px 0 var(--color-yellow);
   --shadow-offset: 3px 3px 0 var(--color-ink);
+  --animate-marquee: marquee 45s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Token names the shadcn/Neobrutalism components expect. */
@@ -102,11 +108,20 @@
   }
 }
 
-/* Ruled-paper texture, hero only (design.md §2). */
+/* Ruled-paper texture (design.md §2): hero, about, skills, projects. */
 @utility bg-ruled {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0 27px,
     var(--color-line) 27px 28px
   );
+}
+
+/* Custom cursor (components/cursor.tsx) on fine pointers. Unlayered so it beats `cursor-pointer` utilities; text fields keep the I-beam. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none;
+}
+html.has-cursor :is(input, textarea, [contenteditable]) {
+  cursor: text;
 }
