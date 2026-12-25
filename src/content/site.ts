@@ -50,7 +50,11 @@ export const site = {
         label: "Location",
         value: "South Tangerang, Indonesia",
       },
-      { key: "focus", label: "Focus", value: "React · TypeScript · UI" },
+      {
+        key: "focus",
+        label: "Focus",
+        value: "User experience, accessibility, User interface",
+      },
       {
         key: "available",
         label: "Available",
@@ -212,6 +216,8 @@ export const site = {
     },
     language: "Language",
     darkMode: "Dark mode",
+    openMenu: "Menu",
+    closeMenu: "Close menu",
   },
 };
 

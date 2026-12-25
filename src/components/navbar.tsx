@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+
 import { motion, useScroll } from "motion/react";
 
 import { Logo } from "@/components/logo";
@@ -88,7 +90,24 @@ function Controls() {
 
 export function Navbar() {
   const site = useSite();
+  const [open, setOpen] = useState(false);
+  const burger = useRef<HTMLButtonElement>(null);
   const { scrollYProgress } = useScroll({ trackContentSize: true });
+
+  // Escape closes the menu and returns focus to the button that opened it.
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      burger.current?.focus();
+    };
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
+
+  const bar =
+    "absolute h-0.5 w-4 rounded-full bg-current transition-all duration-200 motion-reduce:transition-none";
   return (
     <header className="sticky top-0 z-40 border-b border-ink/15 bg-surface">
       {/* Three-column grid on sm+ keeps the menu centred on the page, not between logo and controls. */}
@@ -97,19 +116,22 @@ export function Navbar() {
           <Logo small className="size-7" />
           {site.name}
         </a>
-        <nav aria-label={site.ui.navLabel}>
-          <ul className="flex gap-6 font-mono text-xs">
+        {/* Phones: full-screen panel under the header, opened by the burger. */}
+        <nav
+          id="site-menu"
+          aria-label={site.ui.navLabel}
+          className={cn(
+            "fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-paper px-6 pt-2 sm:static sm:block sm:overflow-visible sm:bg-transparent sm:p-0",
+            open ? "block" : "hidden",
+          )}
+        >
+          <ul className="flex flex-col font-mono text-lg sm:flex-row sm:gap-6 sm:text-xs">
             {site.nav.map((l) => (
-              <li
-                key={l.href}
-                // Phones have no room for six links; keep Contact so the page stays reachable.
-                className={
-                  l.href === "#contact" ? undefined : "hidden sm:block"
-                }
-              >
+              <li key={l.href} className="border-b border-ink/15 sm:border-0">
                 <a
                   href={l.href}
-                  className="block py-3 hover:underline underline-offset-4"
+                  onClick={() => setOpen(false)}
+                  className="block py-4 hover:underline underline-offset-4 sm:py-3"
                 >
                   {l.label}
                 </a>
@@ -118,6 +140,25 @@ export function Navbar() {
           </ul>
         </nav>
         <Controls />
+        <button
+          ref={burger}
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label={open ? site.ui.closeMenu : site.ui.openMenu}
+          onClick={() => setOpen((o) => !o)}
+          className="relative grid size-9 shrink-0 place-items-center rounded-full border border-ink/25 sm:hidden"
+        >
+          <span
+            aria-hidden
+            className={cn(bar, open ? "rotate-45" : "-translate-y-1.5")}
+          />
+          <span aria-hidden className={cn(bar, open && "opacity-0")} />
+          <span
+            aria-hidden
+            className={cn(bar, open ? "-rotate-45" : "translate-y-1.5")}
+          />
+        </button>
       </div>
       {/* Reading progress. */}
       <motion.div

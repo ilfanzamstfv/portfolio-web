@@ -178,5 +178,7 @@ export const siteId: Site = {
     },
     language: "Bahasa",
     darkMode: "Mode gelap",
+    openMenu: "Menu",
+    closeMenu: "Tutup menu",
   },
 };
