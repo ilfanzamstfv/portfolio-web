@@ -18,7 +18,7 @@ export function SectionHeading({
       <p
         className={cn("font-mono text-xs", dark ? "text-yellow" : "text-main")}
       >
-        {`// 0${n} — ${label}`}
+        {`// 0${n} ${label}`}
       </p>
       <h2
         id={id}

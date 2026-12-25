@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-/* Palette from agents/design.md §4.1. Light only: the cream/paper look is the identity, and the one dark block is Contact. */
+/* Monochrome palette (agents/design.md §4.1). Token names predate the black-and-white theme: `yellow` is now the highlight grey, `blue` the accent (= ink), `green` the status dot. Dark values live in html.dark below. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-ink: #17171f;
-  --color-ink-soft: #4a4a55;
-  --color-ink-mute: #6b6b75;
-  --color-paper: #f8f6ef;
-  --color-dark: #1a1a22;
-  --color-blue: #2347e0;
-  --color-yellow: #ffd94a;
-  --color-green: #2fb36b;
-  --color-line: #e4e1d6;
-  --color-photo: #ddd8c8;
-  --color-dim: #8a8a94;
-  --color-on-dark: #c9c9d1;
-  --color-tint-blue: #e8ecfb;
-  --color-tint-yellow: #fdf3c4;
-  --color-tint-green: #ddf1e3;
-  --color-tint-pink: #fbdde6;
-  --color-sticker-mint: #bdebd0;
-  --color-sticker-pink: #f8c9d8;
-  --color-code-str: #7ee0a3;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #404040;
+  --color-ink-mute: #666666;
+  --color-paper: #fafafa;
+  --color-surface: #ffffff;
+  --color-dark: #0a0a0a;
+  --color-blue: #0a0a0a;
+  --color-yellow: #e5e5e5;
+  --color-green: #0a0a0a;
+  --color-line: #e5e5e5;
+  --color-dim: #8a8a8a;
+  --color-on-dark: #d4d4d4;
+  --color-tint-blue: #f0f0f0;
+  --color-tint-yellow: #e8e8e8;
+  --color-tint-green: #dedede;
+  --color-tint-pink: #f5f5f5;
+  --color-sticker-mint: #e5e5e5;
+  --color-sticker-pink: #d4d4d4;
+  --color-code-str: #a3a3a3;
   --radius-sm: 3px;
   --radius-md: 6px;
   --radius-lg: 10px;
@@ -55,13 +57,37 @@
 
 :root {
   --background: var(--color-paper);
-  --secondary-background: #fff;
+  --secondary-background: var(--color-surface);
   --main: var(--color-blue);
-  --main-foreground: #fff;
+  --main-foreground: var(--color-paper);
   --foreground: var(--color-ink);
   --border: var(--color-ink);
   --ring: var(--color-blue);
   --shadow: var(--shadow-offset);
+}
+
+/* Dark theme: page and text swap; the "dark" blocks (code window, Contact, footer) become light, so every pairing keeps its contrast. */
+html.dark {
+  color-scheme: dark;
+  --color-ink: #dddddd;
+  --color-ink-soft: #b8b8b8;
+  --color-ink-mute: #9a9a9a;
+  --color-paper: #0a0a0a;
+  --color-surface: #121212;
+  --color-dark: #dddddd;
+  --color-blue: #dddddd;
+  --color-yellow: #3a3a3a;
+  --color-green: #dddddd;
+  --color-line: #262626;
+  --color-dim: #595959;
+  --color-on-dark: #404040;
+  --color-tint-blue: #1a1a1a;
+  --color-tint-yellow: #222222;
+  --color-tint-green: #2a2a2a;
+  --color-tint-pink: #151515;
+  --color-sticker-mint: #262626;
+  --color-sticker-pink: #333333;
+  --color-code-str: #595959;
 }
 
 @layer base {
@@ -71,7 +97,7 @@
     scrollbar-width: none;
   }
   html::-webkit-scrollbar {
-      display: none;
+    display: none;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

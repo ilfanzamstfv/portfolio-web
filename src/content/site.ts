@@ -1,25 +1,25 @@
 import type { Tint } from "@/lib/tint";
 
-// Placeholder copy from the design reference. Empty URLs render as plain, non-clickable text.
+// Empty URLs render as plain, non-clickable text.
 export const site = {
   name: "Ilfanza",
-  city: "[South Tangerang]",
-  role: "[Frontend Developer, UI/UX Designer]",
+  role: "Frontend Developer, UI/UX Designer",
   availability: {
     open: true,
-    text: "Open to Work · Onsite · Remote OK",
+    text: "Open to work, onsite or remote",
   },
   links: {
     github: "https://github.com/ilfanzamstfv",
     linkedin: "https://www.linkedin.com/in/ilfanza",
     email: "ilfanzamustafavi@gmail.com",
-    cv: "https://drive.google.com/file/d/16w9aeO-lN8ge6leO8YUdr7KBe0EwWrcW/view?usp=sharing",
+    cv: "https://drive.google.com/file/d/1hSZYd6qNHLx0b3zolW6T4hitmnwdWNUq/view?usp=sharing",
   },
   nav: [
     { label: "about", href: "#about" },
     { label: "skills", href: "#skills" },
     { label: "projects", href: "#projects" },
     { label: "experience", href: "#experience" },
+    { label: "contact", href: "#contact" },
   ],
   hero: {
     headline: [
@@ -30,7 +30,7 @@ export const site = {
       " interfaces.",
     ] as (string | { mark: string })[],
     intro:
-      "I turn designs into polished React and TypeScript products that load quickly, work for everyone and are easy for a team to maintain.",
+      "I design in Figma and build the interface with React, Next.js and TypeScript. I also work on the back end with Node.js.",
     code: {
       stack: ["React", "TypeScript", "Next.js", "JavaScript"],
       cares: ["Limit Usage"],
@@ -38,61 +38,69 @@ export const site = {
     stickers: { top: "clean code", bottom: "pixel-perfect" },
   },
   about: {
-    photo: "/profile.jpg",
-    title: "I care about the details users never notice.",
+    photo: "/cat.webp",
+    title: "I design the screens and write the code.",
     paragraphs: [
-      "I'm a frontend developer with 2 years of experience building web apps with React and TypeScript. I like the space between design and engineering: making layouts feel right, interactions feel quick and pages usable for everyone.",
-      "Outside work, I enjoy running and playing badminton, while reading is part of my daily routine to broaden my vocabulary and knowledge. I also continuously improve my coding skills by working on a variety of projects.",
+      "I'm a frontend developer with 2 years of experience building web apps with React and TypeScript. Before that I interned in IT support at a school, reinstalling operating systems and setting up CCTV. I like working on both the design and the code.",
+      "Outside work I run, play badminton and read every day, partly to build my vocabulary. I also practise by building my own projects, and some of them are further down this page.",
     ],
     meta: [
-      { label: "Location", value: "South Tangerang, Indonesia" },
-      { label: "Focus", value: "React · TypeScript · UI" },
-      { label: "Available", value: "Full time, Freelance, Remote" },
-      { label: "Languages", value: "Indonesian, English" },
+      {
+        key: "location",
+        label: "Location",
+        value: "South Tangerang, Indonesia",
+      },
+      { key: "focus", label: "Focus", value: "React · TypeScript · UI" },
+      {
+        key: "available",
+        label: "Available",
+        value: "Full time, Freelance, Remote",
+      },
+      { key: "languages", label: "Languages", value: "Indonesian, English" },
     ],
   },
   skills: {
-    title: "The toolkit I reach for.",
+    title: "Tools I work with.",
     groups: [
       // `main` = daily drivers, drawn as filled chips; the rest are outlined.
       {
         name: "Core",
-        blurb:
-          "Semantic markup, modern CSS and typed JavaScript under every interface.",
-        items: ["HTML", "CSS", "JavaScript", "TypeScript"],
-        main: ["HTML", "CSS", "JavaScript", "TypeScript"],
+        blurb: "The languages I use day to day.",
+        items: ["HTML", "CSS", "JavaScript", "TypeScript", "PHP"],
+        main: ["HTML", "CSS", "JavaScript", "TypeScript", "PHP"],
       },
       {
         name: "Frameworks",
         blurb:
-          "Component-driven apps in React and Next.js, with Vue and Node.js when a project calls for them.",
-        items: ["React", "Next.js", "Vue", "Node.js"],
-        main: ["React", "Next.js"],
+          "React, Next.js and Node.js most days. Vue and Laravel when a project uses them.",
+        items: ["React", "Next.js", "Vue", "Node.js", "Laravel"],
+        main: ["React", "Next.js", "Node.js"],
       },
       {
         name: "UI & Styling",
-        blurb: "From a Figma file to responsive, animated UI.",
+        blurb:
+          "Figma and Canva for design, Tailwind for styling, Framer Motion and Motion Dev for animation.",
         items: ["Tailwind", "Canva", "Figma", "Framer Motion", "Motion Dev"],
-        main: ["Tailwind", "Figma"],
+        main: ["Tailwind", "Figma", "Canva"],
       },
       {
-        name: "Quality & Tools",
+        name: "Tools",
         blurb:
-          "Version control, AI pair programming and notes that keep work moving.",
-        items: ["Git", "Claude", "Codex", "Notion"],
-        main: ["Git"],
+          "Git for version control, Docker for containers, Notion for notes, and Claude and Codex for help while coding.",
+        items: ["Git", "Claude", "Codex", "Notion", "Docker"],
+        main: ["Git", "Claude", "Codex", "Notion", "Docker"],
       },
     ],
     learning: "Currently learning: Express JS, Golang, and Flask.",
   },
   projects: {
-    title: "Selected work.",
+    title: "Projects I've built.",
     featured: {
       label: "Featured · 2026",
       title: "Authora Assets Management",
       description:
-        "Authora is a React-based asset management dashboard for handling authentication, inventory data, stock monitoring, purchase records, master data, users, roles, and permission-based access.",
-      points: ["My role: Fullstack developer", "Status : Under Development"],
+        "Authora is a dashboard for managing assets. It tracks inventory, stock and purchase records, and uses roles and permissions to control who can access what.",
+      points: ["My role: full-stack developer", "Status: under development"],
       tags: ["React", "TypeScript", "Tailwind", "Express", "Node"],
       shot: "/authora.png",
       demo: "",
@@ -102,7 +110,7 @@ export const site = {
       {
         title: "DinePos",
         description:
-          "DinePos is a Point of Sale (POS) app for the food and beverage industry built with Next.js. The app features a menu catalog, category selection, an order cart, checkout via Midtrans Snap, as well as a login page and dashboard for administrative purposes.",
+          "DinePos is a point of sale (POS) app for food and beverage businesses. It has a menu catalog with categories, an order cart and checkout through Midtrans Snap, plus a login page and an admin dashboard.",
         tags: ["Next.js", "Midtrans"],
         shot: "/dinepos.png",
         tint: "yellow" as Tint,
@@ -112,7 +120,7 @@ export const site = {
       {
         title: "Cafinity",
         description:
-          "Cafinity is a website to help coffee lovers find cafes near you, based on your preferences and recommendations.",
+          "Cafinity recommends cafes near you based on your preferences.",
         tags: ["Next.js", "Supabase"],
         shot: "/cafinity.png",
         tint: "green" as Tint,
@@ -125,17 +133,17 @@ export const site = {
     title: "Where I've worked.",
     rows: [
       {
-        period: "2026 — Present",
+        period: "2026 – Present",
         title: "Frontend Developer Contract · Asa Kreasi Interasia",
         points: [
-          "Contributed to the development of an Enterprise Resource Planning (ERP) website, serving as a UI/UX Designer, Front-End Developer and Back-End Developer.",
+          "Working on an Enterprise Resource Planning (ERP) website as UI/UX designer, front-end developer and back-end developer.",
         ],
       },
       {
-        period: "2025 — 2026",
+        period: "2025 – 2026",
         title: "Frontend Developer Internship · Asa Kreasi Interasia",
         points: [
-          "Contributed to the development of an Enterprise Resource Planning (ERP) website, serving as a UI/UX Designer and Front-End Developer.",
+          "Worked on an Enterprise Resource Planning (ERP) website as UI/UX designer and front-end developer.",
         ],
       },
       {
@@ -143,7 +151,7 @@ export const site = {
         title:
           "Full Stack Developer Internship · PT.Brainlens Rekayasa Konsultan",
         points: [
-          "Working as a full stack website application developer, created a logistics data management website application using Next.JS and Supabase.",
+          "Built a web app for managing logistics data with Next.js and Supabase.",
         ],
       },
       {
@@ -151,9 +159,9 @@ export const site = {
         title:
           "Information Technology System Support Internship · Global Jaya School",
         points: [
-          "Re-installation of Windows and macOS operating systems",
-          "installation of CCTV systems integrated with software",
-          "building a private server using IBM systems.",
+          "Reinstalled Windows and macOS",
+          "Installed CCTV systems integrated with software",
+          "Built a private server using IBM systems",
         ],
       },
     ],
@@ -167,10 +175,44 @@ export const site = {
   },
   footer: {
     left: `© ${new Date().getFullYear()} Ilfanza`,
-    right: "Built with React, Next JS, Tailwind & a lot of coffee",
+    right: "Built with Next.js and Tailwind CSS",
   },
   loading: {
-    logo: "/logo-symbol.svg",
     subtitle: "Cooking...",
   },
+  // Strings that live in components rather than in a section's own copy.
+  ui: {
+    skip: "Skip to content",
+    navLabel: "Primary",
+    loading: "Loading",
+    newTab: "(opens in new tab)",
+    viewProjects: "View projects",
+    downloadCv: "Download CV",
+    fullCv: "Download full CV (PDF)",
+    cvPdf: "Download CV (PDF)",
+    emailMe: "Email me",
+    source: "Source code",
+    sourceShort: "Source",
+    portrait: "3D cat avatar of",
+    screenshot: "screenshot",
+    placeholder: "placeholder",
+    sections: {
+      about: "about me",
+      skills: "skills",
+      projects: "projects",
+      experience: "experience",
+      contact: "contact",
+    },
+    contactRows: {
+      resume: "Resume",
+      location: "Location",
+      timezone: "Timezone",
+      available: "Available",
+      languages: "Languages",
+    },
+    language: "Language",
+    darkMode: "Dark mode",
+  },
 };
+
+export type Site = typeof site;

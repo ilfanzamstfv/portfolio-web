@@ -1,10 +1,13 @@
+"use client";
+
 import Image from "next/image";
 
 import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteLink } from "@/components/site-link";
 import { Badge } from "@/components/ui/badge";
-import { site } from "@/content/site";
+import { useSite } from "@/components/prefs";
+import type { Site } from "@/content/site";
 import { tint, type Tint } from "@/lib/tint";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +23,7 @@ function Shot({
   color: Tint;
   className?: string;
 }) {
+  const { ui } = useSite();
   if (label.startsWith("/")) {
     return (
       <div className={cn("relative overflow-hidden", tint[color], className)}>
@@ -36,7 +40,7 @@ function Shot({
   return (
     <div
       role="img"
-      aria-label={`${label} placeholder`}
+      aria-label={`${label} ${ui.placeholder}`}
       className={cn(
         "grid place-items-center font-mono text-xs text-ink-soft",
         tint[color],
@@ -61,13 +65,14 @@ function Tags({ tags }: { tags: string[] }) {
 }
 
 function Featured() {
-  const p = site.projects.featured;
+  const { projects, ui } = useSite();
+  const p = projects.featured;
   return (
-    <article className="grid gap-6 rounded-lg border-[1.5px] border-ink bg-white p-5 shadow-yellow lg:grid-cols-2 lg:p-6">
+    <article className="grid gap-6 rounded-lg border-[1.5px] border-ink bg-surface p-5 shadow-yellow lg:grid-cols-2 lg:p-6">
       <div className="overflow-hidden rounded-md border-[1.5px] border-ink">
         <div
           aria-hidden
-          className="flex gap-1.5 border-b border-ink bg-white px-3 py-2"
+          className="flex gap-1.5 border-b border-ink bg-surface px-3 py-2"
         >
           {[0, 1, 2].map((i) => (
             <span key={i} className="size-2 rounded-full bg-ink" />
@@ -75,7 +80,7 @@ function Featured() {
         </div>
         <Shot
           label={p.shot}
-          alt={`${p.title} screenshot`}
+          alt={`${p.title} ${ui.screenshot}`}
           color="blue"
           className="aspect-[16/10]"
         />
@@ -99,7 +104,7 @@ function Featured() {
             Live demo ↗
           </SiteLink>*/}
           <SiteLink variant="neutral" href={p.source}>
-            Source code
+            {ui.source}
           </SiteLink>
         </div>
       </div>
@@ -107,12 +112,13 @@ function Featured() {
   );
 }
 
-function Card({ p }: { p: (typeof site.projects.others)[number] }) {
+function Card({ p }: { p: Site["projects"]["others"][number] }) {
+  const { ui } = useSite();
   return (
-    <article className="flex h-full flex-col rounded-lg border border-ink bg-white p-4 shadow-offset transition-transform hover:-translate-y-0.5">
+    <article className="flex h-full flex-col rounded-lg border border-ink bg-surface p-4 shadow-offset transition-transform hover:-translate-y-0.5">
       <Shot
         label={p.shot}
-        alt={`${p.title} screenshot`}
+        alt={`${p.title} ${ui.screenshot}`}
         color={p.tint}
         className="aspect-[16/9] rounded-md border border-ink"
       />
@@ -123,29 +129,30 @@ function Card({ p }: { p: (typeof site.projects.others)[number] }) {
       </div>
       <p className="mt-auto flex gap-4 pt-5 font-mono text-xs">
         {/*<SiteLink href={p.demo}>Live demo ↗</SiteLink>*/}
-        <SiteLink href={p.source}>Source</SiteLink>
+        <SiteLink href={p.source}>{ui.sourceShort}</SiteLink>
       </p>
     </article>
   );
 }
 
 export function Projects() {
+  const { projects, ui } = useSite();
   return (
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="bg-white border-b border-ink/15 py-16 sm:py-24"
+      className="bg-surface border-b border-ink/15 py-16 sm:py-24"
     >
       <div className="wrap">
-        <SectionHeading n={3} label="projects" id="projects-title">
-          {site.projects.title}
+        <SectionHeading n={3} label={ui.sections.projects} id="projects-title">
+          {projects.title}
         </SectionHeading>
         <div className="mt-10 space-y-6">
           <Reveal>
             <Featured />
           </Reveal>
           <ul className="grid gap-6 md:grid-cols-2">
-            {site.projects.others.map((p, i) => (
+            {projects.others.map((p, i) => (
               <li key={p.title}>
                 <Reveal delay={i * 0.06} className="h-full">
                   <Card p={p} />

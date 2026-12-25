@@ -1,18 +1,25 @@
+"use client";
+
 import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteLink } from "@/components/site-link";
-import { site } from "@/content/site";
+import { useSite } from "@/components/prefs";
 
 export function Experience() {
-  const { experience } = site;
+  const site = useSite();
+  const { experience, ui } = site;
   return (
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="bg-white py-16 sm:py-24"
+      className="bg-surface py-16 sm:py-24"
     >
       <div className="wrap">
-        <SectionHeading n={4} label="experience" id="experience-title">
+        <SectionHeading
+          n={4}
+          label={ui.sections.experience}
+          id="experience-title"
+        >
           {experience.title}
         </SectionHeading>
         <ol className="mt-10 border-t-2 border-ink">
@@ -37,7 +44,7 @@ export function Experience() {
           ))}
         </ol>
         <SiteLink variant="neutral" href={site.links.cv} className="mt-8">
-          Download full CV (PDF)
+          {ui.fullCv}
         </SiteLink>
       </div>
     </section>

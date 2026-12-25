@@ -1,40 +1,23 @@
-import { Reveal, Tilt } from "@/components/motion";
+"use client";
+
+import { Cat } from "@/components/cat";
+import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/section-heading";
-import { site } from "@/content/site";
-import Image from "next/image";
+import { useSite } from "@/components/prefs";
 
 export function About() {
-  const { about } = site;
+  const site = useSite();
+  const { about, ui } = site;
   return (
     <section
       id="about"
       aria-labelledby="about-title"
-      className="bg-white border-b border-ink/15 py-16 sm:py-24"
+      className="bg-surface border-b border-ink/15 py-16 sm:py-24"
     >
       <div className="wrap grid items-center gap-14 lg:grid-cols-[5fr_7fr]">
-        <Tilt rotate={-3} className="relative mx-auto w-full max-w-sm">
-          <figure className="border border-ink bg-white p-3 pb-4 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
-            <div className="relative aspect-square overflow-hidden bg-photo">
-              <Image
-                src={about.photo}
-                alt={`Portrait of ${site.name}`}
-                fill
-                sizes="(min-width: 1024px) 384px, 90vw"
-                className="object-cover object-bottom"
-                priority
-              />
-            </div>
-            <figcaption className="pt-5 text-center font-mono text-xs">
-              {site.name}, {site.city}
-            </figcaption>
-          </figure>
-          <span
-            aria-hidden
-            className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 bg-yellow/80"
-          />
-        </Tilt>
+        <Cat src={about.photo} alt={`${ui.portrait} ${site.name}`} />
         <Reveal>
-          <SectionHeading n={1} label="about me" id="about-title">
+          <SectionHeading n={1} label={ui.sections.about} id="about-title">
             {about.title}
           </SectionHeading>
           <div className="mt-6 max-w-[56ch] space-y-4 text-ink-soft">

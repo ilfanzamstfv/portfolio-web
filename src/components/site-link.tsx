@@ -1,6 +1,9 @@
+"use client";
+
 import type { VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 
+import { useSite } from "@/components/prefs";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +23,7 @@ export function SiteLink({
   className,
   children,
 }: Props) {
+  const { ui } = useSite();
   const base =
     variant === "text"
       ? "underline underline-offset-4 decoration-1 hover:decoration-2"
@@ -49,7 +53,7 @@ export function SiteLink({
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
     >
       {children}
-      {external && <span className="sr-only"> (opens in new tab)</span>}
+      {external && <span className="sr-only"> {ui.newTab}</span>}
     </a>
   );
 }

@@ -1,7 +1,9 @@
+"use client";
+
 import { Highlight, Tilt } from "@/components/motion";
+import { useSite } from "@/components/prefs";
 import { SiteLink } from "@/components/site-link";
 import { Badge } from "@/components/ui/badge";
-import { site } from "@/content/site";
 
 const Str = ({ children }: { children: string }) => (
   <span className="text-code-str">{`"${children}"`}</span>
@@ -19,12 +21,13 @@ const List = ({ items }: { items: string[] }) => (
 );
 
 function CodeWindow() {
+  const site = useSite();
   const { stack, cares } = site.hero.code;
   return (
     <div className="relative min-w-0">
       <div className="overflow-hidden rounded-lg bg-ink shadow-yellow">
         <div
-          className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5"
+          className="flex items-center gap-1.5 border-b border-paper/15 px-4 py-2.5"
           aria-hidden
         >
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
@@ -34,8 +37,6 @@ function CodeWindow() {
         </div>
         <pre className="overflow-x-auto p-5 font-mono text-xs leading-[1.7] text-on-dark sm:text-[13px]">
           <code>
-            <span className="text-dim">{"// who I am, in code"}</span>
-            {"\n"}
             <span className="text-yellow">const</span>
             {" dev = {\n  name: "}
             <Str>{site.name}</Str>
@@ -66,15 +67,16 @@ function CodeWindow() {
 }
 
 export function Hero() {
-  const { links } = site;
+  const site = useSite();
+  const { links, ui } = site;
   return (
-    <section className="bg-white border-b border-ink/15">
+    <section className="bg-surface border-b border-ink/15">
       <div className="wrap grid items-center gap-14 py-12 lg:grid-cols-2 lg:py-20">
         <div className="min-w-0">
           {site.availability.open && (
             <Badge
               variant="status"
-              className="gap-2 rounded-md border-2 bg-white px-3 py-1.5 font-bold shadow-offset"
+              className="gap-2 rounded-md border-2 bg-surface px-3 py-1.5 font-bold shadow-offset"
             >
               <span
                 aria-hidden
@@ -99,14 +101,14 @@ export function Hero() {
               href="#projects"
               className="w-full sm:w-auto"
             >
-              View projects
+              {ui.viewProjects}
             </SiteLink>
             <SiteLink
               variant="neutral"
               href={links.cv}
               className="w-full sm:w-auto"
             >
-              Download CV
+              {ui.downloadCv}
             </SiteLink>
           </div>
           <ul className="mt-8 flex gap-5 font-mono text-xs">
